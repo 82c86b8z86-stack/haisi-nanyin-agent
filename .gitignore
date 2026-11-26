@@ -1,0 +1,26 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# 截图与临时产物
+.screenshots/
+*.tmp
+*.log
+*.bak
+
+# 依赖与缓存（后续开发用）
+node_modules/
+__pycache__/
+.venv/
+venv/
+*.pyc
+.pytest_cache/
+
+# 环境变量与密钥
+.env
+.env.*
+*.key
+*.pem
