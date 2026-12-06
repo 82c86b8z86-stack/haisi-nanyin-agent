@@ -11,6 +11,11 @@ desktop.ini
 *.log
 *.bak
 
+# 导出产物（可由 CSV 重新生成）
+server/data/export*/
+server/data/*.db
+server/data/*.sqlite
+
 # 依赖与缓存（后续开发用）
 node_modules/
 __pycache__/

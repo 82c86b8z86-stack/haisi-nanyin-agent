@@ -1,0 +1,133 @@
+{
+  "version": "0.1.0",
+  "updated": "2026-12-06",
+  "description": "南音知识图谱的实体/关系白名单与归一规则。新增实体类型或关系类型必须先改本文件，否则导出校验会直接报错。",
+  "entity_types": {
+    "FAQ": {
+      "prefix": "Q",
+      "description": "问答条目（问题 + 答案 + 出处）"
+    },
+    "曲目": {
+      "prefix": "S",
+      "description": "曲目，如《直入花园》《梅花操》"
+    },
+    "术语": {
+      "prefix": "T",
+      "description": "术语表条目"
+    },
+    "资料": {
+      "prefix": "D",
+      "description": "资料台账条目，作为证据来源"
+    },
+    "类别": {
+      "prefix": "N",
+      "description": "指 / 谱 / 曲 三类"
+    },
+    "滚门": {
+      "prefix": "G",
+      "description": "滚门"
+    },
+    "管门": {
+      "prefix": "M",
+      "description": "管门，如五空管、四空管"
+    },
+    "传承人": {
+      "prefix": "P",
+      "description": "代表性传承人"
+    },
+    "曲馆": {
+      "prefix": "E",
+      "description": "曲馆 / 院团"
+    },
+    "乐器": {
+      "prefix": "I",
+      "description": "乐器"
+    },
+    "民俗场景": {
+      "prefix": "R",
+      "description": "郎君祭、婚丧礼俗等场景"
+    },
+    "唱腔风格": {
+      "prefix": "V",
+      "description": "唱腔 / 流派风格"
+    }
+  },
+  "relation_types": {
+    "引用": {
+      "subject": ["FAQ"],
+      "object": ["资料"],
+      "description": "问答引用证据资料"
+    },
+    "关联": {
+      "subject": ["FAQ", "曲目", "术语", "传承人"],
+      "object": ["FAQ", "曲目", "术语", "民俗场景", "传承人"],
+      "description": "弱关联，必须在证据里说明依据"
+    },
+    "属于": {
+      "subject": ["曲目"],
+      "object": ["类别"],
+      "description": "曲目属于指 / 谱 / 曲"
+    },
+    "属滚门": {
+      "subject": ["曲目"],
+      "object": ["滚门"],
+      "description": "曲目所属滚门"
+    },
+    "用管门": {
+      "subject": ["曲目", "滚门"],
+      "object": ["管门"],
+      "description": "曲目或滚门使用的管门"
+    },
+    "师承": {
+      "subject": ["传承人"],
+      "object": ["传承人"],
+      "description": "传承人师承关系，方向为 徒弟 → 师父"
+    },
+    "代表作": {
+      "subject": ["传承人"],
+      "object": ["曲目"],
+      "description": "传承人的代表作品"
+    },
+    "任职于": {
+      "subject": ["传承人"],
+      "object": ["曲馆"],
+      "description": "传承人所属院团 / 曲馆"
+    },
+    "使用乐器": {
+      "subject": ["曲目", "唱腔风格"],
+      "object": ["乐器"],
+      "description": "曲目或唱腔使用的主要乐器"
+    },
+    "流传于": {
+      "subject": ["曲目", "术语"],
+      "object": ["民俗场景"],
+      "description": "曲目或乐种流传 / 使用的场景"
+    },
+    "别名": {
+      "subject": ["*"],
+      "object": ["*"],
+      "description": "同一实体的不同写法；工乂谱与工尺谱不得用此关系强行合并"
+    },
+    "见于": {
+      "subject": ["曲目"],
+      "object": ["民俗场景"],
+      "description": "曲目在特定民俗场景中出现"
+    }
+  },
+  "normalization": {
+    "use_terminology_aliases": true,
+    "manual_aliases": {
+      "南管": "南音",
+      "南乐": "南音",
+      "工〤": "工乂"
+    },
+    "track_aliases": {
+      "弟子坛": "弟子坛前",
+      "八骏马": "走马"
+    },
+    "never_merge": [
+      ["工乂谱", "工尺谱"]
+    ],
+    "note": "never_merge 中的词对即使出现在术语表别名里也不合并，避免把学界尚有分歧的概念强行归一。别名只用于实体匹配，不改写原文。"
+  }
+}
